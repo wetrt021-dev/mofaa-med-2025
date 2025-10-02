@@ -1,0 +1,820 @@
+/* General Setup and Arabic Direction */
+@font-face {
+    font-family: 'Tahoma';
+    src: local('Tahoma');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    /* Official Colors */
+    --color-primary: #595959; /* Gray (Basic)  */
+    --color-secondary: #00703c; /* Dark Green  */
+    --color-accent: #00994f; /* Green  */
+    --color-orange: #ff8c00; /* Orange  */
+    --color-dark-blue: #003366; /* Dark Blue  */
+    --color-gold: #FFD700; /* Gold  */
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-light-gray: #f4f4f4;
+    --color-hover-gray: #d4d4d4;
+
+    /* Theme Variables */
+    --color-background: var(--color-light-gray);
+    --color-text: var(--color-primary);
+    --color-card-bg: var(--color-white);
+    --color-border: #cccccc;
+    --color-input-bg: var(--color-white);
+    --color-button-primary-bg: var(--color-dark-blue);
+    --color-button-primary-text: var(--color-white);
+    --color-button-secondary-bg: var(--color-primary);
+    --color-button-secondary-text: var(--color-white);
+
+    /* Animation */
+    --animation-duration: 0.5s;
+}
+
+/* Dark Mode */
+.dark-mode {
+    --color-background: #121212;
+    --color-text: #e0e0e0;
+    --color-card-bg: #1e1e1e;
+    --color-border: #3a3a3a;
+    --color-input-bg: #2a2a2a;
+    --color-button-primary-bg: var(--color-accent);
+    --color-button-primary-text: var(--color-black);
+    --color-button-secondary-bg: var(--color-primary);
+    --color-button-secondary-text: var(--color-white);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Tahoma', sans-serif; /*  */
+    transition: background-color var(--animation-duration), color var(--animation-duration);
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    direction: rtl; /*  */
+    text-align: right;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header & Footer --- */
+.official-header {
+    background-color: var(--color-dark-blue);
+    color: var(--color-white);
+    padding: 15px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--color-accent);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-text {
+    flex-grow: 1;
+}
+
+.official-header p {
+    font-size: 1.1em;
+    margin: 0;
+}
+
+.official-header h1 {
+    font-size: 1.8em;
+    margin: 5px 0 0;
+    color: var(--color-gold);
+}
+
+.theme-toggle-btn, .nav-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+.theme-toggle-btn:hover, .nav-toggle-btn:hover {
+    color: var(--color-gold);
+}
+
+.official-footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: 10px 0;
+    margin-top: auto;
+    font-size: 0.9em;
+    border-top: 3px solid var(--color-accent);
+}
+
+.official-footer p {
+    margin: 3px 0;
+}
+
+/* --- Navigation Overlay --- [cite: 245] */
+.nav-overlay {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 200;
+    top: 0;
+    left: 0;
+    background-color: rgba(0,0,0, 0.95);
+    overflow-x: hidden;
+    transition: 0.5s;
+}
+
+.nav-overlay-content {
+    position: relative;
+    top: 25%;
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.nav-overlay a {
+    padding: 15px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #818181;
+    display: block;
+    transition: 0.3s;
+}
+
+.nav-overlay a:hover, .nav-overlay a:focus {
+    color: var(--color-gold);
+    background-color: var(--color-dark-blue);
+}
+
+.nav-overlay .closebtn {
+    position: absolute;
+    top: 20px;
+    left: 45px;
+    font-size: 60px;
+}
+
+/* --- Pages and Transitions --- */
+.page {
+    display: none;
+    padding: 20px 0;
+    animation-duration: var(--animation-duration); /* [cite: 240] */
+    animation-fill-mode: forwards;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-header-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.page-header-title h2 {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    padding: 10px 20px;
+    border-radius: 5px;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Fade In Effect */
+.fade-in {
+    animation-name: fadeIn;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Slide In Top Effect */
+.slide-in-top {
+    animation-name: slideInTop;
+}
+
+@keyframes slideInTop {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide In Bottom Effect */
+.slide-in-bottom {
+    animation-name: slideInBottom;
+}
+
+@keyframes slideInBottom {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Card & Form Styling (Official) --- */
+.card {
+    background-color: var(--color-card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    border-right: 5px solid var(--color-accent);
+    margin: 15px 0;
+}
+
+.official-box-shadow {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.official-border {
+    border: 1px solid var(--color-border);
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.gold-border {
+    border: 2px solid var(--color-gold) !important;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--color-dark-blue);
+    font-size: 1.05em;
+}
+
+.form-group-flex {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group-half {
+    flex: 1;
+}
+
+.form-group-third {
+    flex: 0 0 calc(33.33% - 14px); /* 3 items with 20px gap */
+}
+
+.form-group-two-third {
+    flex: 0 0 calc(66.66% - 10px);
+}
+
+.form-group-one-third {
+    flex: 0 0 calc(33.33% - 10px);
+}
+
+
+.input-official {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background-color: var(--color-input-bg);
+    color: var(--color-text);
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-official:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 5px rgba(0, 153, 79, 0.5);
+    outline: none;
+}
+
+/* --- Buttons --- */
+.btn-primary, .btn-secondary, .btn-success, .btn-warning, .btn-copy {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background-color: var(--color-button-primary-bg);
+    color: var(--color-button-primary-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background-color: var(--color-button-secondary-bg);
+    color: var(--color-button-secondary-text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #3b3b3b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-success {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+.btn-success:hover:not(:disabled) {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    background-color: var(--color-orange);
+    color: var(--color-white);
+}
+
+.btn-warning:hover:not(:disabled) {
+    background-color: #cc6f00;
+    transform: translateY(-2px);
+}
+
+.btn-copy {
+    background-color: #5bc0de;
+    color: var(--color-white);
+    margin-top: 10px;
+    display: block;
+}
+
+.btn-copy:hover {
+    background-color: #46b8da;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.mt-2 { margin-top: 10px; }
+.mt-3 { margin-top: 15px; }
+.mt-4 { margin-top: 20px; }
+.mb-3 { margin-bottom: 15px; }
+.full-width { width: 100%; }
+.text-center { text-align: center; }
+
+.btn-group {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+}
+.btn-group.centered-buttons {
+    justify-content: center;
+}
+
+/* --- Text & Color Helpers --- */
+.dark-green-text { color: var(--color-secondary); }
+.dark-blue-text { color: var(--color-dark-blue); }
+.gold-text { color: var(--color-gold); }
+.orange-text { color: var(--color-orange); }
+.gray-text { color: var(--color-primary); }
+.big-name { font-size: 1.5em; font-weight: bold; }
+
+.icon-dark-blue { color: var(--color-dark-blue); margin-left: 5px; }
+
+.note-text {
+    font-size: 0.95em;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border-right: 3px solid;
+}
+
+.note-text.orange-text { border-color: var(--color-orange); background-color: rgba(255, 140, 0, 0.1); }
+.note-text.dark-blue-text { border-color: var(--color-dark-blue); background-color: rgba(0, 51, 102, 0.1); }
+
+/* --- Code Display --- */
+.code-box {
+    border: 2px dashed var(--color-accent);
+    padding: 15px;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    background-color: var(--color-light-gray);
+    color: var(--color-secondary);
+    border-radius: 5px;
+}
+
+.dark-mode .code-box {
+    background-color: #2a2a2a;
+    color: var(--color-accent);
+}
+
+/* --- Student Card Preview (Page 1) --- */
+.student-card-preview {
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-secondary);
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.student-card-preview:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.student-card-preview h5 {
+    color: var(--color-dark-blue);
+    margin-top: 5px;
+}
+
+/* --- Table Styling (Official & Formal) --- */
+.table-container {
+    overflow-x: auto;
+}
+
+.official-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.95em;
+}
+
+.official-table th, .official-table td {
+    border: 1px solid var(--color-border);
+    padding: 12px;
+    text-align: center;
+}
+
+.official-table th {
+    background-color: var(--color-dark-blue);
+    color: var(--color-white);
+    font-weight: bold;
+    border-color: var(--color-dark-blue);
+}
+
+.official-table tr:nth-child(even) {
+    background-color: var(--color-light-gray);
+}
+
+.dark-mode .official-table tr:nth-child(even) {
+    background-color: #282828;
+}
+
+.official-table tr:hover {
+    background-color: var(--color-hover-gray);
+}
+
+.dark-mode .official-table tr:hover {
+    background-color: #353535;
+}
+
+/* Grade Status Colors [cite: 37] */
+.status-pass { color: var(--color-accent); font-weight: bold; }
+.status-fail { color: #cc0000; font-weight: bold; }
+
+.avg-table td {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+/* --- Wishes Entry (Page 4) --- */
+.wish-selection-section {
+    border-left: 5px solid var(--color-accent);
+    background-color: rgba(0, 153, 79, 0.05);
+}
+.dark-mode .wish-selection-section {
+    background-color: rgba(0, 153, 79, 0.1);
+}
+
+/* --- Modal (Custom Pop-up) --- [cite: 244] */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.5); 
+    padding-top: 60px;
+    backdrop-filter: blur(2px);
+    animation: modal-fade-in 0.3s;
+}
+
+.modal-content {
+    background-color: var(--color-card-bg);
+    margin: 10% auto;
+    padding: 30px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+    animation: modal-slide-down 0.3s;
+}
+
+.officially-styled {
+    border-top: 10px solid var(--color-dark-blue);
+}
+
+.close-button {
+    color: #aaa;
+    float: left;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-button:hover, .close-button:focus {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.modal-icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.modal-title {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.modal-message {
+    font-size: 1.1em;
+    color: var(--color-primary);
+}
+
+/* Result specific styles for modal */
+.modal-success .modal-icon { color: var(--color-accent); }
+.modal-error .modal-icon { color: #cc0000; }
+.modal-info .modal-icon { color: var(--color-orange); }
+
+/* --- Final Result Box (Page 6) --- */
+.result-box {
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    margin-top: 20px;
+    transition: all 0.5s ease;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.accepted {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+.rejected {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.not-released {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    opacity: 0.8;
+}
+
+.result-box h2 {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.result-box p {
+    font-size: 1.3em;
+    margin-top: 10px;
+}
+
+.check-results-btn {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 140, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0); }
+}
+
+/* --- Print Card Styles (New Tab) --- [cite: 119, 235] */
+@media print {
+    /* General Print Styles */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Tahoma', sans-serif;
+        color: #000;
+        background-color: #fff;
+        direction: rtl;
+        -webkit-print-color-adjust: exact; /* Important for colors/backgrounds in print */
+        print-color-adjust: exact;
+    }
+    
+    .print-card-container {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 4px solid #000; /* Outer black border [cite: 116] */
+        box-sizing: border-box;
+    }
+
+    /* Titles and Header */
+    .card-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .card-header h1 {
+        font-size: 1.5em;
+        margin: 5px 0;
+        font-weight: bold;
+        color: #000;
+    }
+    
+    .card-header h2 {
+        font-size: 1.2em;
+        margin: 3px 0;
+        color: #000;
+    }
+
+    /* Separator Lines [cite: 74, 76, 79, 82, 95, 97, 101, 104, 107, 110, 136, 138, 141, 144, 147, 150, 152] */
+    .separator {
+        border-top: 1px solid #333;
+        margin: 15px 0;
+    }
+
+    /* Official Info Box */
+    .info-box {
+        border: 1px solid #000;
+        margin-bottom: 10px;
+    }
+    
+    .info-box .data-row {
+        display: flex;
+        border-bottom: 1px solid #ccc;
+    }
+    
+    .info-box .data-row:last-child {
+        border-bottom: none;
+    }
+    
+    .info-box .data-label, .info-box .data-value {
+        padding: 8px;
+        border-left: 1px solid #ccc;
+    }
+
+    .info-box .data-label {
+        flex: 0 0 30%;
+        font-weight: bold;
+        background-color: #f0f0f0; /* Light gray background for labels */
+    }
+
+    .info-box .data-value {
+        flex: 1;
+        font-weight: normal;
+        text-align: right;
+    }
+    
+    /* Tables for Grades/Wishes [cite: 116] */
+    .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    .print-table th, .print-table td {
+        border: 1px solid #000;
+        padding: 8px;
+        text-align: center;
+        color: #000;
+    }
+
+    .print-table th {
+        background-color: #e0e0e0;
+        font-weight: bold;
+    }
+
+    .print-table .grade-status-pass { color: #000; } /* All black/white */
+    .print-table .grade-status-fail { color: #000; } /* All black/white */
+
+    /* Footer & Stamps */
+    .card-footer {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 0.9em;
+    }
+    
+    .signatures {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+    
+    .stamp-box {
+        border: 2px solid #000;
+        padding: 10px;
+        width: 150px;
+        height: 150px;
+        margin: 20px auto 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2em;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #333;
+    }
+    
+    /* Barcode Simulation - Placeholder [cite: 115] */
+    .barcode {
+        font-family: monospace;
+        font-size: 1.5em;
+        letter-spacing: 2px;
+        margin: 10px 0;
+        text-align: center;
+        border: 1px dashed #000;
+        padding: 5px;
+    }
+    
+    /* Hide non-print elements */
+    .print-only { display: block; }
+    .no-print { display: none; }
+}
+
+@media screen {
+    .print-only { display: none; }
+}
+
+/* Mobile Responsiveness  */
+@media (max-width: 768px) {
+    .official-header h1 {
+        font-size: 1.5em;
+    }
+    
+    .official-header p {
+        font-size: 1em;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .form-group-flex {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .form-group-half, .form-group-third, .form-group-two-third, .form-group-one-third {
+        flex: 1;
+        width: 100%;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn-primary, .btn-secondary, .btn-success, .btn-warning {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .nav-overlay .closebtn {
+        left: 20px;
+        top: 10px;
+    }
+}
